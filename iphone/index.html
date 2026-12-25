@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>AtharShoot</title>
+<meta name="claude:search" content="AtharShoot: لعبة تصويب لحل أسئلة دورات الكتلة الثانية (التوليد، النسائية، الجراحة العامة، الجراحات الصغرى، العينية، الأذنية). كل بطة تحمل خيارًا، والمحقنة تصيب الجواب، ثم شرح قصير ومراجعة ذكية في النهاية. من فريق Athar Med.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1147">
+<meta name="description" content="عصابة بط دجال سرقت أجوبة الدورات. استرجعها.">
+<meta name="release" content="1.2.8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AtharShoot">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AtharShoot">
+<meta property="og:description" content="عصابة بط دجّال سرقت أجوبة الدورات. استرجعها!">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://bkryx2.github.io/AtharShoot/iphone/">
+<meta property="og:image" content="https://bkryx2.github.io/AtharShoot/iphone/icons/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231a1147'/%3E%3Ccircle cx='16' cy='15' r='10' fill='%23ffd248'/%3E%3Ccircle cx='12.500' cy='12.500' r='2' fill='%231a1147'/%3E%3Ccircle cx='19.500' cy='12.500' r='2' fill='%231a1147'/%3E%3Cellipse cx='16' cy='18.500' rx='6' ry='3' fill='%23ff8f24'/%3E%3C/svg%3E">
+<link rel="preload" href="icons/splash.webp" as="image" type="image/webp" fetchpriority="high">
+<style>html,body{background:#1a1147}#boot{position:fixed;inset:0;z-index:60;background:linear-gradient(#14143f,#24165e 45%,#0b3a5c 78%,#072f4c)}#boot img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}</style>
+<link rel="preload" href="fonts/rubik-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="cv" aria-label="ساحة اللعب"></canvas>
+<div id="boot" role="status" aria-label="جارٍ تجهيز اللعبة"><img src="icons/splash.webp" alt="ملصق مطلوب: دكتور بطة وعصابته، التهمة سرقة أجوبة الدورات، المكافأة 2111 سؤالاً بأجوبتها. قريباً تبدأ المطاردة. أثر ميد" fetchpriority="high" decoding="async"><span class="vh">جارٍ تجهيز البط…</span></div>
+<div id="srLive" class="vh" aria-live="polite"></div>
+
+<div id="hud" hidden>
+  <div class="row">
+    <button id="bPause" class="ib" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    <div class="hearts" id="hearts" role="img" aria-label="القلوب"></div>
+    <div class="arcs" id="arcs" role="img" aria-label="سلسلة الإصابات"></div>
+    <div class="score" aria-live="off"><b id="score">0</b><i id="mult"></i></div>
+  </div>
+  <div id="prog" hidden></div>
+  <div id="stem" hidden>
+    <div class="chips" id="chips"></div>
+    <p id="q"></p>
+    <p id="qa" hidden></p>
+    <p id="how" hidden></p>
+  </div>
+</div>
+
+<div id="say" hidden><p></p><i class="fuse"></i></div>
+<div id="cheer" hidden></div>
+<div id="banner" hidden><b></b><span></span></div>
+<div id="tip" hidden></div>
+
+<section id="focus" class="sheet" hidden aria-live="polite">
+  <header><canvas id="face" width="150" height="150"></canvas><div><small id="fWhy"></small><b id="fAns"></b></div></header>
+  <div class="body" id="fBody"></div>
+  <footer><span id="fTip"></span><button id="bGo" class="btn gold">متابعة</button></footer>
+</section>
+
+<main id="start" class="screen">
+  <header class="bar">
+    <button id="bFp" class="fp" aria-label="بصمة أثر: رابط القناة"></button>
+    <div class="mid"><p class="best" id="best"></p><button id="bInst" class="inst" hidden>ثبّت اللعبة</button><p id="offl" class="offl" role="status" hidden></p></div>
+    <div class="snd"><button id="bMus" class="ib"></button><button id="bSnd" class="ib"></button></div>
+  </header>
+  <div class="hero">
+    <h1 id="logo"></h1>
+    <p class="story">عصابة بط دجّال سرقت أجوبة الدورات. <b>استرجعها!</b></p>
+  </div>
+  <div class="set">
+    <div class="ctlTop">
+      <div class="ctl" role="group" aria-labelledby="lSession">
+        <h2 id="lSession">نمط الجلسة</h2>
+        <div id="sessionMode" class="blocks" role="radiogroup" aria-labelledby="lSession"><button role="radio" data-v="complete" aria-checked="true" title="حتى آخر سؤال، مع حفظ واستئناف">إكمال</button><button role="radio" data-v="survival" aria-checked="false" title="القلوب والجرعة تحسمان الجولة">نجاة</button></div>
+        <span class="mhNote" id="sessionNote"></span>
+      </div>
+      <div class="ctl" role="group" aria-labelledby="lSpeed">
+        <h2 id="lSpeed">الوقت</h2>
+        <div id="speed" class="blocks" role="radiogroup" aria-labelledby="lSpeed"><button role="radio" data-v="easy" aria-checked="true">مريح</button><button role="radio" data-v="hard" aria-checked="false">سريع</button></div>
+      </div>
+    </div>
+    <div class="modes" role="radiogroup" aria-labelledby="lMode">
+      <h2 id="lMode" class="modesLab">ماذا تصيب؟</h2>
+      <button class="mode mix" role="radio" data-n="2" aria-checked="true"><svg viewBox="0 0 48 48"><path class="in" d="M6 15h6c10 0 13 18 23 18h6M6 33h6c10 0 13-18 23-18h6M35 8l7 7-7 7M35 26l7 7-7 7"/></svg>مختلط</button>
+      <button class="mode ok" role="radio" data-n="0" aria-checked="false"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><path d="M24 3v9M24 36v9M3 24h9M36 24h9"/><path class="in" d="M17 24.500l5 5 9-10"/></svg>الصحيحة</button>
+      <button class="mode no" role="radio" data-n="1" aria-checked="false"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><path d="M24 3v9M24 36v9M3 24h9M36 24h9"/><path class="in" d="M18.500 18.500l11 11M29.500 18.500l-11 11"/></svg>الخاطئة</button>
+    </div>
+    <div class="worlds" role="group" aria-labelledby="lSub">
+      <h2 id="lSub">من أي مادة؟</h2><div id="blocks" class="blocks" role="radiogroup" aria-label="الكتلة" hidden></div><button id="bAll" class="all" aria-pressed="true">الكل</button>
+      <div class="orbit" id="worlds"></div>
+    </div>
+    <div class="launch">
+      <div id="resumeCard" hidden><div class="rcTxt"><b>جلسة إكمال محفوظة</b><small id="resumeInfo"></small></div><div class="rcBtns"><button id="bResumeSession" class="btn gold">أكمل من وين وقفت</button><button id="bRestartSession" class="btn line">إعادة من الصفر</button></div></div>
+      <button id="bStart" class="btn gold big"><b>انطلق</b><small id="count"></small></button>
+      <button id="bWeak" class="btn line big" hidden></button>
+    </div>
+  </div>
+</main>
+
+<section id="chan" class="veil" hidden>
+  <div class="pop" role="dialog" aria-modal="true" aria-label="قناة أثر"><div class="scan" id="scan"></div><h2 class="athar">أثر</h2><p>هنا تسترجع الأجوبة، وفي قناة Athar Med تجد ملفات المراجعة، وأسئلة الدورات كاملة، وكل جديد من الفريق.</p>
+    <a class="btn gold" href="https://t.me/Athar_MD" target="_blank" rel="noopener noreferrer">افتح القناة في تيليجرام</a><button class="btn line" data-close>إغلاق</button></div>
+</section>
+
+<section id="inst" class="veil" hidden></section>
+
+<section id="pauseV" class="veil" hidden>
+  <div class="pop" role="dialog" aria-modal="true" aria-label="استراحة قصيرة"><h2>استراحة قصيرة</h2><div class="tog"><button id="tSfx" class="btn line"></button><button id="tMus" class="btn line"></button></div>
+    <button id="bResume" class="btn gold">تابع اللعب</button><button id="bSaveExit" class="btn line" hidden>احفظ واخرج للرئيسية</button><button id="bEnd" class="btn line">إنهاء الجولة</button></div>
+</section>
+
+<section id="confirmV" class="veil" hidden>
+  <div class="pop" role="alertdialog" aria-modal="true" aria-labelledby="cfT" aria-describedby="cfP"><h2 id="cfT"></h2><p id="cfP"></p><button id="cfYes" class="btn gold"></button><button id="cfNo" class="btn line" data-close>إلغاء</button></div>
+</section>
+
+<section id="flat" class="veil" hidden>
+  <div class="pop" role="dialog" aria-modal="true" aria-label="توقّف قلب المركبة"><svg class="ecg" viewBox="0 0 320 90" aria-hidden="true"><path id="ecgP" d="M0 45H58l8-10 8 10h14l7-34 11 62 9-28h14l9-13 10 13H320"/></svg><h2>توقّف قلب المركبة</h2><p>لديك إنعاش واحد في الجولة: أصِب سؤالًا أفلت منك لتعود إلى اللعب.</p>
+    <button id="bRevive" class="btn gold">أنعِش المركبة</button><button id="bStop" class="btn line">اعرض النتيجة</button></div>
+</section>
+
+<section id="turn" class="veil" hidden>
+  <div class="pop" role="alertdialog" aria-modal="true" aria-labelledby="turnT"><svg class="tilt" viewBox="0 0 80 80" aria-hidden="true"><rect x="26" y="12" width="28" height="56" rx="7"/><path d="M36 60h8"/></svg><h2 id="turnT"></h2><p id="turnP"></p></div>
+</section>
+
+<section id="end" class="screen" hidden></section>
+<section id="review" class="screen" hidden></section>
+<section id="share" class="veil" hidden></section>
+
+<script src="js/fingerprint.js"></script>
+<script src="js/art.js"></script>
+<script src="js/art-cast.js"></script>
+<script src="js/ducks.js"></script>
+<script src="js/meta.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/world.js"></script>
+<script src="js/bank.js"></script>
+<script src="js/game.js"></script>
+<script src="js/share.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/install.js"></script>
+</body>
+</html>
