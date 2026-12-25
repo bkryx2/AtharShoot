@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1a1147">
+<meta name="description" content="AtharShoot — لعبة تصويب لحل أسئلة الدورات: عصابة بط دجّال سرقت أجوبة الدورات. استرجعها! 2111 سؤالاً في 6 مواد، تعمل دون إنترنت.">
+<title>AtharShoot | تحميل اللعبة</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="AtharShoot">
+<meta property="og:description" content="عصابة بط دجّال سرقت أجوبة الدورات. استرجعها! 2111 سؤالاً في 6 مواد، تعمل دون إنترنت.">
+<meta property="og:url" content="https://bkryx2.github.io/AtharShoot/">
+<meta property="og:image" content="https://bkryx2.github.io/AtharShoot/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon-512.png">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
+<style>
+  :root{
+    --bg:#1a1147; --bg2:#24165e; --bg3:#072f4c;
+    --card:rgba(255,255,255,.06); --card-line:rgba(255,210,72,.28);
+    --ink:#ffffff; --muted:#c3c9f5; --gold:#ffd248; --gold-dark:#f0b429;
+    --warn-bg:rgba(255,210,72,.10); --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    background:
+      radial-gradient(900px 480px at 85% -80px, rgba(255,210,72,.16), transparent 60%),
+      linear-gradient(180deg,var(--bg) 0,var(--bg2) 45%,var(--bg3) 100%);
+    background-attachment:fixed;
+    line-height:1.7;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:28px 16px 48px}
+  header{
+    display:grid;grid-template-columns:1fr;gap:22px;align-items:center;
+    text-align:center;padding:8px 0 26px;
+  }
+  @media(min-width:760px){
+    header{grid-template-columns:1fr 210px;text-align:right}
+  }
+  header .logo{width:104px;height:104px;border-radius:24px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+  header .poster{
+    width:170px;max-width:60vw;margin:0 auto;display:block;border-radius:20px;
+    border:1px solid var(--card-line);box-shadow:0 16px 40px rgba(0,0,0,.5);
+  }
+  @media(min-width:760px){header .poster{width:210px}}
+  h1{margin:14px 0 2px;font-size:2.2rem;line-height:1.3}
+  h1 .latin{color:var(--gold)}
+  .tagline{margin:0;color:#fff;font-size:1.08rem;font-weight:700}
+  .sub{margin:6px 0 0;color:var(--muted)}
+  .version{
+    display:inline-block;margin-top:12px;padding:2px 14px;border:1px solid rgba(255,210,72,.65);
+    border-radius:999px;color:var(--gold);font-size:.9rem;font-weight:700;
+  }
+  .stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+  @media(min-width:760px){.stats{justify-content:flex-start}}
+  .stats span{
+    background:var(--card);border:1px solid var(--card-line);border-radius:999px;
+    padding:3px 14px;font-size:.92rem;color:var(--muted);
+  }
+  .stats b{color:var(--gold)}
+  .subjects{margin:0 0 18px;text-align:center;color:var(--muted);font-size:.97rem}
+  .subjects b{color:#fff}
+  .cards{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{
+    background:var(--card);border:1px solid var(--card-line);border-radius:var(--radius);
+    padding:20px 18px;box-shadow:0 6px 20px rgba(0,0,0,.25);
+    display:flex;flex-direction:column;
+  }
+  .card h2{margin:0 0 2px;font-size:1.25rem}
+  .meta{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+  .btn{
+    display:block;text-align:center;text-decoration:none;font-weight:800;font-size:1.05rem;
+    background:var(--gold);color:#2a1c00;border-radius:12px;padding:13px 16px;margin-bottom:14px;
+    transition:background .15s ease;
+  }
+  .btn:hover,.btn:focus{background:var(--gold-dark)}
+  .btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+  .card ol{margin:0;padding-inline-start:1.25rem;font-size:.95rem;color:#e6e9ff}
+  .card li{margin-bottom:6px}
+  .note{
+    background:var(--warn-bg);border:1px solid var(--card-line);border-radius:var(--radius);
+    padding:16px 20px;margin-top:16px;font-size:.97rem;
+  }
+  .note h2{margin:0 0 6px;font-size:1.1rem;color:var(--gold)}
+  .note ul{margin:0;padding-inline-start:1.25rem;color:#e6e9ff}
+  .note li{margin-bottom:5px}
+  footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:26px}
+  .status{text-align:center;color:var(--gold);font-size:.9rem;min-height:1.4em;margin:10px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <img class="logo" src="assets/icon-512.png" alt="شعار AtharShoot">
+      <h1><span class="latin">AtharShoot</span></h1>
+      <p class="tagline">عصابة بط دجّال سرقت أجوبة الدورات. استرجعها!</p>
+      <p class="sub">لعبة تصويب لحل أسئلة الدورات: كل بطة تحمل خياراً، والمحقنة تصيب الجواب، ثم شرح قصير ومراجعة ذكية في النهاية. من فريق Athar Med.</p>
+      <span class="version">الإصدار 1.2.8</span>
+      <div class="stats">
+        <span><b>2111</b> سؤالاً</span>
+        <span><b>6</b> مواد</span>
+        <span>يعمل <b>دون إنترنت</b></span>
+        <span>نمطا <b>إكمال / نجاة</b></span>
+      </div>
+      <p class="status" id="linkStatus"></p>
+    </div>
+    <img class="poster" src="assets/splash.webp" alt="ملصق مطلوب: دكتور بطة وعصابته، التهمة سرقة أجوبة الدورات، المكافأة 2111 سؤالاً بأجوبتها. قريباً تبدأ المطاردة.">
+  </header>
+
+  <p class="subjects"><b>المواد الست:</b> التوليد · النسائية · الجراحة العامة · الجراحات الصغرى · العينية · الأذنية</p>
+
+  <main class="cards">
+    <section class="card" aria-labelledby="androidTitle">
+      <h2 id="androidTitle">📱 أندرويد</h2>
+      <p class="meta">أندرويد 8.0 وفوق · حجم الملف حوالي 1.3 ميغابايت · يعمل دون إنترنت ودون أي صلاحيات</p>
+      <a class="btn" id="androidBtn" href="#" rel="noopener">تحميل نسخة الأندرويد</a>
+      <ol>
+        <li>نزّل الملف، وافتحه من تطبيق «الملفات» بجهازك.</li>
+        <li>إذا طلب السماح بالتثبيت من مصادر غير معروفة، اسمح له — هذا طبيعي لأن اللعبة ليست من متجر Play.</li>
+        <li>إذا ظهرت رسالة حظر من Play Protect، اضغط «المزيد من التفاصيل» ثم «التثبيت على أي حال».</li>
+        <li>بعد التثبيت تظهر اللعبة باسم AtharShoot، وتعمل كاملة دون إنترنت.</li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="windowsTitle">
+      <h2 id="windowsTitle">💻 ويندوز</h2>
+      <p class="meta">ويندوز 64-بت · حجم الملف حوالي 72 ميغابايت · يعمل دون تثبيت ودون إنترنت</p>
+      <a class="btn" id="windowsBtn" href="#" rel="noopener">تحميل نسخة الويندوز</a>
+      <ol>
+        <li>نزّل الملف وشغّله مباشرة، لا يحتاج إلى تثبيت.</li>
+        <li>إذا ظهرت شاشة SmartScreen، اختر «مزيد من المعلومات» (More info) ثم «تشغيل على أي حال» (Run anyway).</li>
+        <li>التحكم بالماوس للتصويب والإطلاق، أو بالأسهم والأرقام 1-5 والمسافة.</li>
+        <li>تقدمك يُحفظ على جهازك مهما كان مكان تشغيل الملف.</li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="iphoneTitle">
+      <h2 id="iphoneTitle">🍎 آيفون</h2>
+      <p class="meta">يُضاف إلى الشاشة الرئيسية من Safari · أول تحميل حوالي 3.1 ميغابايت، ثم يعمل دون إنترنت</p>
+      <a class="btn" href="./iphone/">فتح نسخة الآيفون</a>
+      <ol>
+        <li>افتح الرابط من متصفح Safari حصراً، وانتظر اكتمال أول تحميل.</li>
+        <li>اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</li>
+        <li>افتح اللعبة بعدها من أيقونتها على الشاشة الرئيسية، وليس من تبويب Safari.</li>
+        <li>بعد أول فتح كامل تعمل دون إنترنت، وتقدمك محفوظ على جهازك.</li>
+      </ol>
+    </section>
+  </main>
+
+  <section class="note" aria-labelledby="featuresTitle">
+    <h2 id="featuresTitle">🎯 كيف تلعب؟</h2>
+    <ul>
+      <li><b>إكمال:</b> حتى آخر سؤال، مع حفظ تلقائي واستئناف من حيث وقفت — القلوب لا تنهي جلستك.</li>
+      <li><b>نجاة:</b> القلوب والجرعة تحسمان الجولة، لمن يريد التحدي الكامل.</li>
+      <li>2111 سؤالاً من الدورات في 6 مواد، مع شرح قصير بعد كل إصابة ومراجعة ذكية في النهاية.</li>
+      <li>تعمل كاملة دون إنترنت بعد التثبيت (أو بعد أول فتح على الآيفون)، ونسخة الأندرويد بلا أي صلاحيات إطلاقاً.</li>
+    </ul>
+  </section>
+
+  <section class="note" aria-labelledby="progressTitle">
+    <h2 id="progressTitle">⚠️ حفظ التقدم — مهم</h2>
+    <ul>
+      <li>تقدمك يُحفظ داخل اللعبة على جهازك ويبقى بعد إغلاقها وفتحها من جديد، وجلسة «إكمال» تُستأنف من حيث وقفت.</li>
+      <li>لا تحذف اللعبة ولا تمسح بياناتها من الإعدادات، لأن ذلك يمحو تقدمك. وعلى الآيفون لا تحذف أيقونتها من الشاشة الرئيسية.</li>
+      <li>التقدم لا يتزامن بين الجوال والكمبيوتر، وكل نسخة تحفظ تقدمها على جهازها.</li>
+      <li>على الآيفون، تقدم نسخة الشاشة الرئيسية منفصل عن تقدم فتح الرابط في تبويب Safari، فثبّتها أولاً واستخدم الأيقونة دائماً.</li>
+    </ul>
+  </section>
+
+  <footer>AtharShoot — الإصدار 1.2.8 · قريباً تبدأ المطاردة 🦆</footer>
+</div>
+
+<script>
+  // ===== إعداد يدوي اختياري (تجاوز يدوي) =====
+  // روابط تحميل أندرويد وويندوز تُستنتج تلقائياً من عنوان GitHub Pages
+  // (اسم المستخدم من اسم النطاق، واسم المستودع من أول مقطع في المسار)،
+  // وتشير دائماً إلى أحدث إصدار عبر releases/latest/download.
+  // إذا نُشرت الصفحة على نطاق مخصص ولم تُستنتج الروابط، املأ هنا يدوياً، مثال:
+  // var CONFIG = { owner: "username", repo: "AtharShoot" };
+  var CONFIG = { owner: "", repo: "" };
+
+  (function () {
+    function deriveOwnerRepo() {
+      if (CONFIG.owner && CONFIG.repo) return CONFIG;
+      var host = window.location.hostname; // username.github.io
+      if (!/\.github\.io$/i.test(host)) return null;
+      var owner = host.replace(/\.github\.io$/i, "");
+      var segments = window.location.pathname.split("/").filter(Boolean);
+      // صفحة مشروع: username.github.io/repo/  ← أول مقطع هو اسم المستودع
+      // صفحة مستخدم: username.github.io/      ← المستودع هو username.github.io
+      var repo = segments.length ? segments[0] : owner + ".github.io";
+      return { owner: owner, repo: repo };
+    }
+
+    var target = deriveOwnerRepo();
+    var androidBtn = document.getElementById("androidBtn");
+    var windowsBtn = document.getElementById("windowsBtn");
+    var status = document.getElementById("linkStatus");
+
+    if (target) {
+      var base = "https://github.com/" + target.owner + "/" + target.repo +
+                 "/releases/latest/download/";
+      androidBtn.href = base + "AtharShoot.apk";
+      windowsBtn.href = base + "AtharShoot.exe";
+    } else {
+      // معاينة محلية قبل النشر: الأزرار ظاهرة لكن معطّلة، وتُفعَّل روابطها بعد النشر
+      [androidBtn, windowsBtn].forEach(function (btn) {
+        btn.removeAttribute("href");
+        btn.setAttribute("aria-disabled", "true");
+        btn.setAttribute("tabindex", "-1");
+      });
+      status.textContent = "روابط تحميل أندرويد وويندوز تُفعَّل تلقائياً بعد النشر على GitHub Pages.";
+    }
+  })();
+</script>
+</body>
+</html>
